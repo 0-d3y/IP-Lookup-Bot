@@ -1,94 +1,49 @@
-# IP Info Bot
+# IP-Lookup-Bot
 
-[![Python](https://img.shields.io/badge/Python-3.6%2B-blue.svg)](https://www.python.org/)
-[![Telegram](https://img.shields.io/badge/Telegram-Bot-blue.svg)](https://core.telegram.org/bots)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Telegram OSINT and networking bot by **S4Tech (`@0-d3y`)** providing real-time public IP geolocation, ASN/network ownership, coordinates, and timezone intelligence.
 
-## Table of Contents
+## Features
 
-- [Project Overview](#ip-info-bot)
-- [File Structure](#file-structure)
-- [Technical Details](#technical-details)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Extending the Bot](#extending-the-bot)
-- [Supported Operating Systems](#supported-operating-systems)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
-- [Contribution](#contribution)
+- **Strict Public IP Validation** — Validates IPv4 & IPv6 syntax via Python `ipaddress` and blocks private/loopback/reserved queries cleanly.
+- **Environment-Based Secrets** — Reads `TELEGRAM_BOT_TOKEN` securely from environment variables (zero hardcoded credentials).
+- **Structured Reports** — Clean monospace tables for General Info, Geolocation, Coordinates (with Google Maps link), Timezone, and Country metadata.
+- **Tested & CI-Verified** — Unit tests run automatically on every push via GitHub Actions.
 
-## Project Overview
-
-This project implements a Telegram bot that provides detailed information about any public IP address using the `ip_info_ye` package. The bot is designed for extensibility and ease of use, with a focus on cross-platform compatibility.
-
-
-
-## File Structure
-
-- `main.py`: Core Telegram bot implementation handling commands and IP lookups.
-- `README.md`: Project documentation.
-
-## Technical Details
-
-### main.py
-
-- Utilizes `pyTelegramBotAPI` for Telegram bot interactions.
-- Handles commands:
-  - `/start`: Sends a welcome message.
-  - `/help`: Provides usage instructions.
-  - `/ip <IP_address>`: Fetches and displays detailed IP information.
-- Automatically installs missing dependencies (`pyTelegramBotAPI`, `ip-info-ye`) if not present.
-- Formats output using Markdown with tables for readability.
-
-## Installation
-
-Ensure Python 3.x is installed on your system. The bot will attempt to auto-install required packages if missing.
-
-### Download Map
-
-| Operating System | Icon | Download / Install Instructions                          |
-|------------------|------|----------------------------------------------------------|
-| Windows          | 🪟   | [Download Python](https://www.python.org/downloads/windows/) |
-| Linux            | 🐧   | Use your package manager, e.g., `sudo apt install python3` |
-| MacOS            | 🍎   | [Download Python](https://www.python.org/downloads/macos/) or `brew install python` |
-| Other            | 💻   | [Python Downloads](https://www.python.org/downloads/)     |
-
-Alternatively, manually install dependencies:
+## Quick Start
 
 ```bash
-pip install pyTelegramBotAPI ip-info-ye
+git clone https://github.com/0-d3y/IP-Lookup-Bot.git
+cd IP-Lookup-Bot
+pip install -r requirements.txt
+cp .env.example .env
 ```
 
-## Usage
-
-### Running the Bot
+Export your Telegram bot token from `@BotFather` and run:
 
 ```bash
+export TELEGRAM_BOT_TOKEN="your_bot_token"
 python main.py
 ```
 
-## Extending the Bot
+## Bot Commands
 
-- Add new commands by defining new handlers in `main.py`.
-- Enhance IP data retrieval by extending or replacing the `ip_info_ye` package usage.
+| Command | Description |
+| :--- | :--- |
+| `/start` | Welcome message and usage example |
+| `/help` | List available commands |
+| `/ip <IP>` | Query public IP geolocation, ASN, and timezone data (e.g. `/ip 8.8.8.8`) |
 
-## Supported Operating Systems
+## Testing
 
-- Windows
-- Linux
-- MacOS
-- Other Unix-like systems
+```bash
+python -m unittest discover -s tests -v
+```
 
-## Troubleshooting
+## Author
 
-- If the bot fails to start, ensure Python 3.x is installed and accessible via the command line.
-- Check internet connectivity for IP data retrieval.
-- Review console output for error messages.
+- **SaMi (`@0-d3y`)** — S4Tech
+- Telegram: [@ye_7q](https://t.me/ye_7q) · Instagram: [@ye.rip](https://www.instagram.com/ye.rip)
 
 ## License
 
-This project is provided "as-is" without any warranties. Use at your own risk.
-
-## Contribution
-
-Contributions are welcome. Please fork the repository and submit pull requests for improvements or bug fixes.
+MIT License — see [LICENSE](LICENSE).
